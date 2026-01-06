@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>CRUD JOURNAL</title>
+</head>
+<body>
+    <header>
+        <button class="btn" type="button" id="login-btn">LOGIN</button>
+        <button class="btn" type="button" id="register-btn">REGISTER</button>
+        <button class="btn" type="button" id="logout-btn" hidden>LOGOUT</button>
+    </header>
+    <main>
+        <h1>Welcome to CRUD JOURNAL</h1>
+            <p>Your personal journal management system. Record your thoughts. Be sure to log in so that you can save your entries for later.</p>
+        
+        <section class="journal-entry" aria-labelledby="newEntryHeading">
+            <h2 id="newEntryHeading">New Journal Entry</h2>   
+            <form id="entry-form">
+                <label for="entry-text" class="sr-only">Journal Entry</label>
+                <textarea 
+                    id="entry-text" 
+                    class="entry-area"
+                    name="entry" 
+                    placeholder="Write your journal entry here..."
+                    rows="8"
+                    required
+                    ></textarea>
+                <button type="submit" class="btn submit">SUBMIT</button>
+            </form>
+        </section>
+        
+        <section class="entries" aria-labelledby="entries-heading">
+            <h2 id="entries-heading">Your Journal Entries</h2>
+                <div class="empty-state" id="empty-state">
+                    <p>No journal entries yet. Start by writing your first entry above!</p>   
+                </div>
+
+            <ul class="entries-list" id="entries-list">
+                <!-- Journal entries will be dynamically added here -->
+                <!--
+                <li class="entry-card">
+                    <div class="entry-actions">
+                        <button type="button" class="btn small">Edit</button>
+                        <button type="button" class="btn small danger">Delete</button>
+                    </div>
+                    <p class="entry-body">Entry text…</p>
+                </li>
+                -->
+
+            </ul>
+        </section>
+        <dialog aria-labelledby="dialog-heading" id="authentication">
+            <button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>×</button>
+
+            <form method="dialog" class="dialog-form" id="auth-form">
+                <h2 id="dialog-heading">Authentication</h2>
+                <label for="username" class="sr-only">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    autocomplete="username"
+                    placeholder="Username" 
+                    required
+                >
+                <label for="password" class="sr-only">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Password" 
+                    autocomplete="current-password"
+                    required
+                >
+                <button type="submit" class="btn submit" id="auth-submit-btn">SUBMIT</button>
+                <p class="form-message" id="auth-message" aria-live="polite"></p>
+            </form>
+
+        </dialog>
+        <dialog id="registration" aria-labelledby="register-heading">
+            <button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>×</button>
+            <form method="dialog" class="dialog-form" id="register-form">
+                <h2 id="register-heading">Register</h2>
+                <label for="reg-username" class="sr-only">Username</label>
+                <input 
+                    type="text" 
+                    id="reg-username" 
+                    name="username" 
+                    placeholder="Username"
+                    autocomplete="username" 
+                    required
+                >
+                <label for="reg-password" class="sr-only">Password</label>
+                <input 
+                    type="password" 
+                    id="reg-password" 
+                    name="password" 
+                    placeholder="Password" 
+                    autocomplete="new-password"
+                    required
+                >
+                <button type="submit" class="btn submit" id="register-submit-btn">REGISTER</button>
+                <p class="form-message" id="auth-message" aria-live="polite"></p>
+            </form>
+
+        </dialog>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>
