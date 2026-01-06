@@ -58,7 +58,7 @@
         <dialog aria-labelledby="dialog-heading" id="authentication">
             <button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>×</button>
 
-            <form method="dialog" class="dialog-form" id="auth-form">
+            <form class="dialog-form" id="auth-form" novalidate>
                 <h2 id="dialog-heading">Authentication</h2>
                 <label for="username" class="sr-only">Username</label>
                 <input 
@@ -85,7 +85,7 @@
         </dialog>
         <dialog id="registration" aria-labelledby="register-heading">
             <button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>×</button>
-            <form method="dialog" class="dialog-form" id="register-form">
+            <form class="dialog-form" id="register-form" novalidate>
                 <h2 id="register-heading">Register</h2>
                 <label for="reg-username" class="sr-only">Username</label>
                 <input 
@@ -106,7 +106,7 @@
                     required
                 >
                 <button type="submit" class="btn submit" id="register-submit-btn">REGISTER</button>
-                <p class="form-message" id="auth-message" aria-live="polite"></p>
+                <p class="form-message" id="register-message" aria-live="polite"></p>
             </form>
 
         </dialog>
