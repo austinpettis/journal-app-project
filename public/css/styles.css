@@ -160,3 +160,154 @@ h2 {
     outline: none;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
 }
+.btn.submit {
+  align-self: flex-start; 
+  font-size: var(--font-md);
+  font-weight: 600;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-hover)
+  );
+
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+
+  box-shadow:
+    0 12px 26px var(--color-shadow),
+    0 8px 18px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+.btn.submit:hover {
+  box-shadow:
+    0 16px 34px var(--color-shadow),
+    0 10px 22px color-mix(in srgb, var(--color-accent) 26%, transparent);
+}
+.btn.small {
+  font-size: var(--font-sm);
+  padding: 0.45rem 0.75rem;
+  border-radius: 10px;
+}
+.btn.danger {
+  font-size: var(--font-sm);
+  background: var(--color-surface);
+  border-color: color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+.btn.danger:hover {
+  border-color: color-mix(in srgb, var(--color-danger) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-danger) 18%, transparent);
+}
+
+
+dialog {
+  width: min(520px, calc(100% - (2 * var(--space-4))));
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-4);
+  background: linear-gradient(
+    135deg,
+    var(--color-surface),
+    color-mix(in srgb, var(--color-surface) 75%, var(--color-bg))
+  );
+  color: var(--color-text);
+  padding: var(--space-5);
+  box-shadow: 0 20px 60px var(--color-shadow);
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--color-bg) 65%, black);
+  backdrop-filter: blur(3px);
+}
+
+/* Close (X) button */
+.dialog-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--space-3);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 85%, var(--color-bg));
+  color: var(--color-text);
+  font-size: var(--font-lg);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.dialog-close:hover {
+  background: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+  border-color: color-mix(in srgb, var(--color-border) 70%, var(--color-text-muted));
+}
+
+.dialog-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+/* Form layout */
+.dialog-form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.dialog-form h2 {
+  margin-top: var(--space-1);
+  padding-right: var(--space-7); /* room for close button */
+}
+
+.dialog-form input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--space-3);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 70%, var(--color-surface));
+  color: var(--color-text);
+  outline: none;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.dialog-form input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.dialog-form input:focus {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, var(--color-border));
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+/* Inline status / error text */
+.form-message {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+}
+
+/* Small screens */
+@media (max-width: 560px) {
+  header {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  section {
+    padding: var(--space-4);
+  }
+
+  /* If your form uses flexbox, use align-self; if grid, use justify-self */
+  .btn.submit {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
