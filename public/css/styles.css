@@ -5,12 +5,15 @@
     
 }
 :root {
-    --color-bg: #ffffff;
-    --color-surface: #f3f4f6;
-    --color-text: #1f2937;
-    --color-text-muted: #6b7280;
-    --color-accent: #2563eb;
-    --color-accent-hover: #1d4ed8;
+    --color-bg: #f3efe6;            /* aged parchment background */
+    --color-surface: #e7dfcf;       /* raised paper / tablet surface */
+    --color-text: #2b2118;          /* dark ink / charcoal */
+    --color-text-muted: #6b5e4f;    /* faded ink for secondary text */
+    --color-accent: #7a2e1d;        /* imperial red / oxblood */
+    --color-accent-hover: #5e2417;  /* darker, pressed red */
+    --color-border: #b9a88f;          /* aged bronze lines */
+    --color-danger: #8c1d18;          /* delete / destructive actions */
+    --color-shadow: rgba(43, 33, 24, 0.15);
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
