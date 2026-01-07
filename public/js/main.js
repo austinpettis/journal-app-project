@@ -39,19 +39,58 @@ entryForm.addEventListener('submit', (e) => {
 });
 
 const showEntry = (entry) => {
-  entriesList.insertAdjacentHTML(
-    "beforeend",
-    `<li class="entry-card">
-      <div class="entry-actions">
-        <button type="button" class="btn small">Edit</button>
-        <button type="button" class="btn small danger">Delete</button>
-      </div>
-      <p class="entry-body">${entry.content}</p>
-      <p class="entry-meta">${new Date(entry.timestamp).toLocaleString()}</p>
-    </li>`
-  );
+    const entryItem = document.createElement('li');
+    entryItem.classList.add('entry-card');
+
+    const  entryActions = document.createElement('div');
+    entryActions.classList.add('entry-actions');
+
+    const editBtn = document.createElement('button');
+    editBtn.classList.add('btn', 'small');
+    editBtn.type = 'button';
+    editBtn.textContent = 'Edit';
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.classList.add('btn', 'small', 'danger');
+    deleteBtn.type = 'button';
+    deleteBtn.textContent = 'Delete';
+
+
+    const entryBody = document.createElement('p');
+    entryBody.classList.add('entry-body');
+    entryBody.textContent = entry.content;
+
+    const entryTimestamp = document.createElement('p');
+    entryTimestamp.classList.add('entry-timestamp');
+    const date = new Date(entry.timestamp);
+    entryTimestamp.textContent = `Posted on ${date.toLocaleDateString()} at ${date.toLocaleTimeString()}`;
+
+    entryActions.appendChild(deleteBtn);
+    entryActions.appendChild(editBtn);
+    entryItem.appendChild(entryActions);
+    entryItem.appendChild(entryBody);
+    entryItem.appendChild(entryTimestamp);
+    entriesList.prepend(entryItem);
+    
 };
 
+entriesList.addEventListener('click', (e) => {
+    const deleteBtn = e.target.closest('.btn.danger');
+
+    if(!deleteBtn) return;
+
+    const entryItem = e.target.closest('.entry-card');
+
+    if(!entryItem) return;
+
+    if(deleteBtn) {
+        handleDeleteEntry(entryItem);
+    }
+});
+
+function handleDeleteEntry(entryItem) {
+    entryItem.remove();
+}
 
 
 

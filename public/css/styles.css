@@ -235,6 +235,15 @@ dialog::backdrop {
   transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 
+.entry-card {
+  list-style-type: none;
+}
+.entry-body {
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-md);
+  margin: var(--space-md);
+}
 .dialog-close:hover {
   background: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
   border-color: color-mix(in srgb, var(--color-border) 70%, var(--color-text-muted));
