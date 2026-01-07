@@ -14,10 +14,11 @@
         <button class="btn" type="button" id="login-btn">LOGIN</button>
         <button class="btn" type="button" id="register-btn">REGISTER</button>
         <button class="btn" type="button" id="logout-btn" hidden>LOGOUT</button>
+        <button type="submit" class="btn" id="guest-login-btn">LOGIN AS GUEST</button>
     </header>
     <main>
         <h1>Welcome to CRUD JOURNAL</h1>
-            <p>Your personal journal management system. Record your thoughts. Be sure to log in so that you can save your entries for later.</p>
+            <p>Your personal journal management system. Record your thoughts. You are currently logged in as guest. Be sure to register to save your entries for later</p>
         
         <section class="journal-entry" aria-labelledby="newEntryHeading">
             <h2 id="newEntryHeading">New Journal Entry</h2>   
@@ -31,7 +32,7 @@
                     rows="8"
                     required
                     ></textarea>
-                <button type="submit" class="btn submit">SUBMIT</button>
+                <button id="entry-submit-btn" type="submit" class="btn submit">SUBMIT</button>
             </form>
         </section>
         
@@ -111,6 +112,6 @@
 
         </dialog>
     </main>
-    <script src="js/app.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
