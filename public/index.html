@@ -14,11 +14,10 @@
         <button class="btn" type="button" id="login-btn">LOGIN</button>
         <button class="btn" type="button" id="register-btn">REGISTER</button>
         <button class="btn" type="button" id="logout-btn" hidden>LOGOUT</button>
-        <button type="submit" class="btn" id="guest-login-btn">LOGIN AS GUEST</button>
     </header>
     <main>
         <h1>Welcome to CRUD JOURNAL</h1>
-            <p>Your personal journal management system. Record your thoughts. You are currently logged in as guest. Be sure to register to save your entries for later</p>
+            <p>Your personal journal management system. Record your thoughts</p>
         
         <section class="journal-entry" aria-labelledby="newEntryHeading">
             <h2 id="newEntryHeading">New Journal Entry</h2>   
@@ -81,6 +80,7 @@
                 >
                 <button type="submit" class="btn submit" id="auth-submit-btn">SUBMIT</button>
                 <p class="form-message" id="auth-message" aria-live="polite"></p>
+                <p>Not Registered yet? <span id="not-registered-yet-prompt" class="switch-modals">Click Here to Register</span></p>
             </form>
 
         </dialog>
@@ -108,6 +108,7 @@
                 >
                 <button type="submit" class="btn submit" id="register-submit-btn">REGISTER</button>
                 <p class="form-message" id="register-message" aria-live="polite"></p>
+                <p>Already Reistered? <span id="already-registered-prompt" class="switch-modals">Click Here to Login</span></p>
             </form>
 
         </dialog>

@@ -10,6 +10,11 @@ const guestLoginBtn = document.getElementById('guest-login-btn');
 const entryText = document.getElementById('entry-text');
 const entriesList = document.getElementById('entries-list');
 const entryForm = document.getElementById('entry-form');
+const switchToRegisterPrompt = document.getElementById('not-registered-yet-prompt');
+const switchToLoginPrompt = document.getElementById('already-registered-prompt');
+
+
+
 const temporaryUserDatabase = [
     {
     usernname: "guest",
@@ -18,7 +23,22 @@ const temporaryUserDatabase = [
 ];
 const entries = [];
 let username = "guest";
-let isLoggedIn = true;
+let isLoggedIn = false;
+
+
+authDialog.showModal();
+
+
+switchToRegisterPrompt.addEventListener('click', () => {
+    authDialog.close();
+    registerDialog.showModal();
+});
+
+
+switchToLoginPrompt.addEventListener('click', () => {
+    registerDialog.close();
+    authDialog.showModal();
+});
 
 entryForm.addEventListener('submit', (e) => {
     e.preventDefault();

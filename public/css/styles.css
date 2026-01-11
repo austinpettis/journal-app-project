@@ -218,6 +218,16 @@ dialog::backdrop {
   background: color-mix(in srgb, var(--color-bg) 65%, black);
   backdrop-filter: blur(3px);
 }
+.switch-modals {
+  margin-top: var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--font-sm);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.switch-modals:hover {
+  color: var(--color-accent-hover);
+}
 
 /* Close (X) button */
 .dialog-close {
