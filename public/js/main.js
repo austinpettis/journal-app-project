@@ -12,6 +12,8 @@ const entriesList = document.getElementById('entries-list');
 const entryForm = document.getElementById('entry-form');
 const switchToRegisterPrompt = document.getElementById('not-registered-yet-prompt');
 const switchToLoginPrompt = document.getElementById('already-registered-prompt');
+const registerForm = document.getElementById('register-form');
+const authForm = document.getElementById('auth-form');
 
 
 
@@ -22,8 +24,9 @@ const temporaryUserDatabase = [
     }
 ];
 const entries = [];
-let username = "guest";
+let username = null;
 let isLoggedIn = false;
+let currentUser = null;
 
 
 authDialog.showModal();
@@ -37,6 +40,55 @@ switchToRegisterPrompt.addEventListener('click', () => {
 
 switchToLoginPrompt.addEventListener('click', () => {
     registerDialog.close();
+    authDialog.showModal();
+});
+// Handle Registration
+registerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const regUsername = document.getElementById('register-username').value;
+    const regPassword = document.getElementById('register-password').value;
+
+    if (regUsername.trim() === "" || regPassword.trim() === "") {
+        alert("Username and password cannot be empty.");
+        return;
+    }
+    if (temporaryUserDatabase.some(user => user.usernname === regUsername)) {
+        alert("Username already exists. Please choose a different one.");
+        return;
+    }
+    temporaryUserDatabase.push({
+        usernname: regUsername,
+        password: regPassword
+    });
+    console.log(temporaryUserDatabase);
+    let currentUser = regUsername;
+    isLoggedIn = true;
+    username = currentUser;
+    registerDialog.close();
+    alert(`Registration successful! Logged in as ${username}.`);    
+});
+// Handle Authentication
+authForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const authUsername = document.getElementById('auth-username').value;
+    const authPassword = document.getElementById('auth-password').value;
+
+    const user = temporaryUserDatabase.find(user => user.usernname === authUsername && user.password === authPassword);
+    if (!user) {
+        alert("Invalid username or password.");
+        return;
+    }
+    isLoggedIn = true;
+    username = authUsername;
+    authDialog.close();
+    alert(`Login successful! Logged in as ${username}.`);
+});
+
+//Hanle Logout
+logoutBtn.addEventListener('click', () => {
+    isLoggedIn = false;
+    username = null;
+    alert("You have been logged out.");
     authDialog.showModal();
 });
 
